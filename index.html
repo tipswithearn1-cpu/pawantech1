@@ -8,10 +8,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
         body {
             background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
             min-height: 100vh;
@@ -20,7 +24,7 @@
             align-items: center;
             padding: 20px;
         }
-
+        
         .app-container {
             width: 100%;
             max-width: 400px;
@@ -33,9 +37,13 @@
             flex-direction: column;
             position: relative;
         }
-
-        .tab-content { flex: 1; overflow-y: auto; padding-bottom: 80px; }
-
+        
+        .tab-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 80px;
+        }
+        
         .top-bar {
             padding: 16px 20px;
             display: flex;
@@ -44,15 +52,18 @@
             background: white;
             border-bottom: 1px solid #f1f1f1;
         }
-
+        
         .language-selector {
             padding: 6px 12px;
             border: 1px solid #e5e7eb;
             border-radius: 20px;
             font-size: 14px;
             font-weight: 500;
+            color: #374151;
+            background: white;
+            cursor: pointer;
         }
-
+        
         .balance-badge {
             background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
             color: white;
@@ -63,181 +74,775 @@
             align-items: center;
             gap: 8px;
         }
+        
+        .withdraw-btn {
+            background: white;
+            color: #8B5CF6;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .withdraw-btn:hover {
+            transform: scale(1.05);
+        }
 
-        /* ---------------- Banner Slider ---------------- */
-
+        /* Slider styles */
         .banner-slider {
-            width: calc(100% - 40px);
+            position: relative;
             height: 140px;
-            margin: 16px auto;
+            margin: 16px 20px;
             border-radius: 16px;
             overflow: hidden;
+        }
+
+        .banner-slide {
+            width: 100%;
+            height: 100%;
+            display: none;
             position: relative;
         }
 
-        .banner-slider .slides {
-            display: flex;
-            width: 300%;
-            height: 100%;
-            animation: slide 9s infinite linear;
+        .banner-slide.active {
+            display: block;
         }
 
-        .banner-slider .slide {
+        .banner-slide img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-        @keyframes slide {
-            0% { transform: translateX(0%); }
-            33% { transform: translateX(-100%); }
-            66% { transform: translateX(-200%); }
-            100% { transform: translateX(0%); }
+        /* WhatsApp logo badge on image */
+        .wa-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
 
-        /* ------------------- Cards ------------------- */
+        .wa-badge img {
+            width: 18px;
+            height: 18px;
+        }
 
+        .banner-dots {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+        }
+
+        .banner-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+
+        .banner-dot.active {
+            background: white;
+        }
+        
         .task-card {
             background: white;
             border-radius: 16px;
             padding: 16px;
             margin: 0 20px 16px;
             box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
+            border: 1px solid #f3f4f6;
         }
-
+        
         .task-title {
             font-size: 16px;
             font-weight: 600;
+            color: #1f2937;
             margin-bottom: 8px;
         }
-
+        
+        .task-subtitle {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+        
+        .progress-container {
+            margin: 12px 0;
+        }
+        
+        .progress-dots {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #d1d5db;
+        }
+        
+        .progress-dot.active {
+            background: #8B5CF6;
+        }
+        
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #6b7280;
+        }
+        
         .task-amount {
             font-size: 20px;
             font-weight: 700;
             color: #8B5CF6;
             margin: 8px 0;
         }
-
+        
         .detail-btn {
             background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
             color: white;
+            border: none;
             padding: 10px 20px;
             border-radius: 12px;
             font-weight: 600;
+            cursor: pointer;
             width: 100%;
+            transition: all 0.2s;
         }
-
-        /* bottom tabs */
+        
+        .detail-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+        
+        .people-count {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
         .bottom-tabs {
             position: absolute;
-            bottom: 0; left: 0; right: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
             background: white;
             border-top: 1px solid #f1f1f1;
             display: flex;
             padding: 12px 0;
         }
-
+        
         .tab {
-            flex: 1; text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
             cursor: pointer;
+            transition: all 0.2s;
             padding: 8px 0;
         }
-
-        .tab.active { color: #8B5CF6; }
-
-        .hidden { display: none; }
-
+        
+        .tab.active {
+            color: #8B5CF6;
+        }
+        
+        .tab-icon {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+        
+        .tab-label {
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .scan-container {
+            padding: 40px 20px;
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .scan-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+        }
+        
+        .scan-subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+        }
+        
+        .video-preview {
+            width: 280px;
+            height: 280px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            margin-bottom: 40px;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+        
+        .get-qr-btn {
+            background: white;
+            color: #8B5CF6;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .get-qr-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+        }
+        
+        .invite-container {
+            padding: 20px;
+        }
+        
+        .referral-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #8B5CF6;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        .me-container {
+            padding: 20px;
+        }
+        
+        .balance-card {
+            background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+            border-radius: 16px;
+            padding: 24px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .balance-title {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        
+        .balance-amount {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .commission-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .option-card {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option-card:hover {
+            transform: translateX(4px);
+        }
+        
+        .option-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            margin-right: 16px;
+        }
+        
+        .option-text {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 500;
+            color: #1f2937;
+        }
+        
+        .option-arrow {
+            color: #9ca3af;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            width: 300px;
+            text-align: center;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+        
+        .modal-message {
+            color: #6b7280;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+        
+        .modal-btn {
+            background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+        }
+        
+        .modal-btn:hover {
+            transform: scale(1.02);
+        }
+        
+        .hidden {
+            display: none;
+        }
     </style>
 </head>
-
 <body>
-
     <div class="app-container">
-
-        <!-- Top bar -->
+        <!-- Top Bar -->
         <div class="top-bar">
             <select class="language-selector">
                 <option>English</option>
                 <option>Hindi</option>
+                <option>Spanish</option>
             </select>
-
             <div class="balance-badge">
                 ₹228.40
                 <div class="withdraw-btn" onclick="handleWithdraw()">Withdraw</div>
             </div>
         </div>
-
-        <!-- HOME TAB -->
+        
+        <!-- Tab Content -->
         <div class="tab-content" id="home-tab">
-
-            <!-- ⭐ Banner Slider Here ⭐ -->
+            <!-- Banner Slider -->
             <div class="banner-slider">
-                <div class="slides">
-                    <img src="https://i.ibb.co/4JYrX8c/earn1.jpg" class="slide">
-                    <img src="https://i.ibb.co/Gv2kq1F/earn2.jpg" class="slide">
-                    <img src="https://i.ibb.co/MBt4Wg0/earn3.jpg" class="slide">
+                <div class="banner-slide active">
+                    <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=800&q=80" alt="Online earning 1">
+                    <div class="wa-badge">
+                        <img src="https://www.svgrepo.com/show/303509/whatsapp-white-logo.svg" alt="WhatsApp">
+                    </div>
+                </div>
+                <div class="banner-slide">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Online earning 2">
+                    <div class="wa-badge">
+                        <img src="https://www.svgrepo.com/show/303509/whatsapp-white-logo.svg" alt="WhatsApp">
+                    </div>
+                </div>
+                <div class="banner-slide">
+                    <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=800&q=80" alt="Online earning 3">
+                    <div class="wa-badge">
+                        <img src="https://www.svgrepo.com/show/303509/whatsapp-white-logo.svg" alt="WhatsApp">
+                    </div>
+                </div>
+                <div class="banner-slide">
+                    <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=800&q=80" alt="Online earning 4">
+                    <div class="wa-badge">
+                        <img src="https://www.svgrepo.com/show/303509/whatsapp-white-logo.svg" alt="WhatsApp">
+                    </div>
+                </div>
+                <div class="banner-dots">
+                    <div class="banner-dot active" data-index="0"></div>
+                    <div class="banner-dot" data-index="1"></div>
+                    <div class="banner-dot" data-index="2"></div>
+                    <div class="banner-dot" data-index="3"></div>
                 </div>
             </div>
-
-            <!-- Tasks -->
+            
+            <!-- Task Cards -->
             <div class="task-card">
                 <div class="task-title">Rank & Earn</div>
+                <div class="progress-container">
+                    <div class="progress-dots">
+                        <div class="progress-dot active"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>1.0m</span>
+                        <span>4.0m</span>
+                        <span>8.0m</span>
+                        <span>12.0m</span>
+                        <span>16.0m</span>
+                    </div>
+                </div>
                 <div class="task-amount">₹37.00+</div>
                 <button class="detail-btn">Detail</button>
             </div>
-
+            
             <div class="task-card">
                 <div class="task-title">WS Scan QR Code Task</div>
+                <div class="task-subtitle">0 Account number</div>
                 <div class="task-amount">₹168.00+</div>
                 <button class="detail-btn">Detail</button>
             </div>
-
+            
             <div class="task-card">
                 <div class="task-title">Invite New User</div>
+                <div class="people-count">
+                    <span>👥</span>
+                    <span>People count</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-dots">
+                        <div class="progress-dot active"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                </div>
                 <div class="task-amount">₹5238.00+</div>
                 <button class="detail-btn">Detail</button>
             </div>
-
         </div>
-
-        <!-- SCAN TAB -->
+        
+        <!-- Scan Tab Content -->
         <div class="tab-content hidden" id="scan-tab">
-            <h2 style="padding: 40px; text-align: center; color: #8B5CF6;">Scan QR Feature</h2>
+            <div class="scan-container">
+                <div class="scan-title">TASK Share!</div>
+                <div class="scan-subtitle">Scan QR code task</div>
+                <div class="video-preview">
+                    Video Preview
+                </div>
+                <button class="get-qr-btn">Get QR Code</button>
+            </div>
         </div>
-
-        <!-- INVITE TAB -->
+        
+        <!-- Invite Tab Content -->
         <div class="tab-content hidden" id="invite-tab">
-            <h2 style="padding: 40px; text-align: center; color: #8B5CF6;">Invite & Earn</h2>
+            <div class="invite-container">
+                <div class="referral-card">
+                    <div class="task-title">Invite Friends & Earn</div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">Users</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">₹0</div>
+                            <div class="stat-label">Earnings</div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-dots">
+                            <div class="progress-dot active"></div>
+                            <div class="progress-dot"></div>
+                            <div class="progress-dot"></div>
+                            <div class="progress-dot"></div>
+                        </div>
+                        <div class="progress-labels">
+                            <span>Level 1</span>
+                            <span>Level 2</span>
+                            <span>Level 3</span>
+                            <span>Level 4</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-card">
+                    <div class="task-title">Invite Reward</div>
+                    <div class="task-subtitle">Earn ₹50 for each successful referral</div>
+                    <div class="task-amount">₹50.00</div>
+                    <button class="detail-btn">Share Invite Link</button>
+                </div>
+            </div>
         </div>
-
-        <!-- ME TAB -->
+        
+        <!-- Me Tab Content -->
         <div class="tab-content hidden" id="me-tab">
-            <h2 style="padding: 40px; text-align: center; color: #8B5CF6;">Profile Settings</h2>
+            <div class="me-container">
+                <div class="balance-card">
+                    <div class="balance-title">Account Balance</div>
+                    <div class="balance-amount">₹228.40</div>
+                    <button class="withdraw-btn" style="background: white; color: #8B5CF6; padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; width: 100%;" onclick="handleWithdraw()">
+                        Withdraw
+                    </button>
+                    <div class="commission-row">
+                        <span>Today's commission</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="commission-row">
+                        <span>Yesterday's commission</span>
+                        <span>₹0</span>
+                    </div>
+                </div>
+                
+                <div class="option-card">
+                    <div class="option-icon">📱</div>
+                    <div class="option-text">Bind WhatsApp number</div>
+                    <div class="option-arrow">›</div>
+                </div>
+                
+                <div class="option-card">
+                    <div class="option-icon">💰</div>
+                    <div class="option-text">Earning details</div>
+                    <div class="option-arrow">›</div>
+                </div>
+                
+                <div class="option-card">
+                    <div class="option-icon">📊</div>
+                    <div class="option-text">Withdrawal details</div>
+                    <div class="option-arrow">›</div>
+                </div>
+                
+                <div class="option-card">
+                    <div class="option-icon">👥</div>
+                    <div class="option-text">My subordinate</div>
+                    <div class="option-arrow">›</div>
+                </div>
+                
+                <div class="option-card">
+                    <div class="option-icon">🏆</div>
+                    <div class="option-text">Ranking</div>
+                    <div class="option-arrow">›</div>
+                </div>
+            </div>
         </div>
-
-        <!-- Bottom Nav -->
+        
+        <!-- Bottom Tabs -->
         <div class="bottom-tabs">
-            <div class="tab active" onclick="switchTab('home')">🏠<br>Home</div>
-            <div class="tab" onclick="switchTab('scan')">📷<br>Scan</div>
-            <div class="tab" onclick="switchTab('invite')">👥<br>Invite</div>
-            <div class="tab" onclick="switchTab('me')">👤<br>Me</div>
+            <div class="tab active" onclick="switchTab('home')">
+                <div class="tab-icon">🏠</div>
+                <div class="tab-label">Home</div>
+            </div>
+            <div class="tab" onclick="switchTab('scan')">
+                <div class="tab-icon">📷</div>
+                <div class="tab-label">Scan</div>
+            </div>
+            <div class="tab" onclick="switchTab('invite')">
+                <div class="tab-icon">👥</div>
+                <div class="tab-label">Invite</div>
+            </div>
+            <div class="tab" onclick="switchTab('me')">
+                <div class="tab-icon">👤</div>
+                <div class="tab-label">Me</div>
+            </div>
         </div>
-
     </div>
+    
+    <!-- Withdrawal Modal -->
+    <div class="modal-overlay" id="withdraw-modal">
+        <div class="modal">
+            <div class="modal-title">Withdrawal</div>
+            <div class="modal-message" id="modal-message">Minimum withdrawal amount is ₹150.</div>
+            <button class="modal-btn" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+    
+    <script>
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.getElementById('home-tab').classList.add('hidden');
+            document.getElementById('scan-tab').classList.add('hidden');
+            document.getElementById('invite-tab').classList.add('hidden');
+            document.getElementById('me-tab').classList.add('hidden');
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(`${tabName}-tab`).classList.remove('hidden');
+            
+            // Add active class to clicked tab
+            event.currentTarget.classList.add('active');
+            
+            // If switching to scan tab, change background
+            if (tabName === 'scan') {
+                document.querySelector('.app-container').style.background = 'linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%)';
+            } else {
+                document.querySelector('.app-container').style.background = 'white';
+            }
+        }
+        
+        // Withdrawal handling
+        function handleWithdraw() {
+            const balance = 228.40;
+            const modal = document.getElementById('withdraw-modal');
+            const message = document.getElementById('modal-message');
+            
+            if (balance < 150) {
+                message.textContent = 'Minimum withdrawal amount is ₹150.';
+            } else {
+                message.textContent = 'Withdrawal successful! Processing your request...';
+            }
+            
+            modal.classList.add('active');
+        }
+        
+        // Close modal
+        function closeModal() {
+            document.getElementById('withdraw-modal').classList.remove('active');
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('withdraw-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Add hover effects to buttons
+        document.querySelectorAll('.detail-btn, .withdraw-btn, .get-qr-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
 
-<script>
-    function switchTab(tabName) {
-        document.querySelectorAll('.tab-content').forEach(div => div.classList.add('hidden'));
-        document.querySelector(`#${tabName}-tab`).classList.remove('hidden');
+        // Banner slider logic
+        const slides = document.querySelectorAll('.banner-slide');
+        const dots = document.querySelectorAll('.banner-dot');
+        let currentSlide = 0;
+        let sliderInterval;
 
-        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
-        event.currentTarget.classList.add('active');
-    }
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            currentSlide = index;
+        }
 
-    function handleWithdraw() {
-        alert("Minimum withdrawal amount is ₹150");
-    }
-</script>
+        function nextSlide() {
+            let next = currentSlide + 1;
+            if (next >= slides.length) next = 0;
+            showSlide(next);
+        }
 
+        dots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                const index = parseInt(this.getAttribute('data-index'));
+                showSlide(index);
+                clearInterval(sliderInterval);
+                sliderInterval = setInterval(nextSlide, 4000);
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            switchTab('home');
+            sliderInterval = setInterval(nextSlide, 4000);
+        });
+    </script>
 </body>
 </html>
