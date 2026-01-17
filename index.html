@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TASK PLATFORM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 400px;
+            height: 700px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .tab-content { flex: 1; overflow-y: auto; padding-bottom: 80px; }
+
+        .top-bar {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .language-selector {
+            padding: 6px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .balance-badge {
+            background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ---------------- Banner Slider ---------------- */
+
+        .banner-slider {
+            width: calc(100% - 40px);
+            height: 140px;
+            margin: 16px auto;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .banner-slider .slides {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            animation: slide 9s infinite linear;
+        }
+
+        .banner-slider .slide {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(0%); }
+            33% { transform: translateX(-100%); }
+            66% { transform: translateX(-200%); }
+            100% { transform: translateX(0%); }
+        }
+
+        /* ------------------- Cards ------------------- */
+
+        .task-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 0 20px 16px;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
+        }
+
+        .task-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .task-amount {
+            font-size: 20px;
+            font-weight: 700;
+            color: #8B5CF6;
+            margin: 8px 0;
+        }
+
+        .detail-btn {
+            background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        /* bottom tabs */
+        .bottom-tabs {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: white;
+            border-top: 1px solid #f1f1f1;
+            display: flex;
+            padding: 12px 0;
+        }
+
+        .tab {
+            flex: 1; text-align: center;
+            cursor: pointer;
+            padding: 8px 0;
+        }
+
+        .tab.active { color: #8B5CF6; }
+
+        .hidden { display: none; }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Top bar -->
+        <div class="top-bar">
+            <select class="language-selector">
+                <option>English</option>
+                <option>Hindi</option>
+            </select>
+
+            <div class="balance-badge">
+                ₹228.40
+                <div class="withdraw-btn" onclick="handleWithdraw()">Withdraw</div>
+            </div>
+        </div>
+
+        <!-- HOME TAB -->
+        <div class="tab-content" id="home-tab">
+
+            <!-- ⭐ Banner Slider Here ⭐ -->
+            <div class="banner-slider">
+                <div class="slides">
+                    <img src="https://i.ibb.co/4JYrX8c/earn1.jpg" class="slide">
+                    <img src="https://i.ibb.co/Gv2kq1F/earn2.jpg" class="slide">
+                    <img src="https://i.ibb.co/MBt4Wg0/earn3.jpg" class="slide">
+                </div>
+            </div>
+
+            <!-- Tasks -->
+            <div class="task-card">
+                <div class="task-title">Rank & Earn</div>
+                <div class="task-amount">₹37.00+</div>
+                <button class="detail-btn">Detail</button>
+            </div>
+
+            <div class="task-card">
+                <div class="task-title">WS Scan QR Code Task</div>
+                <div class="task-amount">₹168.00+</div>
+                <button class="detail-btn">Detail</button>
+            </div>
+
+            <div class="task-card">
+                <div class="task-title">Invite New User</div>
+                <div class="task-amount">₹5238.00+</div>
+                <button class="detail-btn">Detail</button>
+            </div>
+
+        </div>
+
+        <!-- SCAN TAB -->
+        <div class="tab-content hidden" id="scan-tab">
+            <h2 style="padding: 40px; text-align: center; color: #8B5CF6;">Scan QR Feature</h2>
+        </div>
+
+        <!-- INVITE TAB -->
+        <div class="tab-content hidden" id="invite-tab">
+            <h2 style="padding: 40px; text-align: center; color: #8B5CF6;">Invite & Earn</h2>
+        </div>
+
+        <!-- ME TAB -->
+        <div class="tab-content hidden" id="me-tab">
+            <h2 style="padding: 40px; text-align: center; color: #8B5CF6;">Profile Settings</h2>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bottom-tabs">
+            <div class="tab active" onclick="switchTab('home')">🏠<br>Home</div>
+            <div class="tab" onclick="switchTab('scan')">📷<br>Scan</div>
+            <div class="tab" onclick="switchTab('invite')">👥<br>Invite</div>
+            <div class="tab" onclick="switchTab('me')">👤<br>Me</div>
+        </div>
+
+    </div>
+
+<script>
+    function switchTab(tabName) {
+        document.querySelectorAll('.tab-content').forEach(div => div.classList.add('hidden'));
+        document.querySelector(`#${tabName}-tab`).classList.remove('hidden');
+
+        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+    }
+
+    function handleWithdraw() {
+        alert("Minimum withdrawal amount is ₹150");
+    }
+</script>
+
+</body>
+</html>
